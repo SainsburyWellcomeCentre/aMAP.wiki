@@ -19,8 +19,10 @@ The easiest way to use aMAP is to use the executable .jar file, which will provi
 aMAP has been verified using a smoothed version of the atlas developed by [Kim et al (2014)](http://www.cell.com/cell-reports/abstract/S2211-1247%2814%2901043-2). This atlas is bundled with this software package and can be found in the atlas subdirectory. The structure associations for the brightness values in the segmentation file are noted in the accompanying .csv file and follow the nomenclature of the [Allen Mouse Brain Atlas](http://mouse.brain-map.org/).
 
 ### Data Preparation ###
-For the image registration to work, the image data needs to be in the Nifti format. The Nifti format defines the default origin of the coordinate system as the most ventral, posterior, left voxel of the dataset. The positive axes are pointing away from that point, with x being left/right, y posterior/anterior and z ventral/dorsal:\\
-IMAGE:manuals:niftyorigin.png?nolink&200\\
+For the image registration to work, the image data needs to be in the Nifti format. The Nifti format defines the default origin of the coordinate system as the most ventral, posterior, left voxel of the dataset. The positive axes are pointing away from that point, with x being left/right, y posterior/anterior and z ventral/dorsal:
+
+![Nifti Origin Illustration](https://github.com/SainsburyWellcomeCentre/aMAP/blob/master/src/main/resources/wikiImgs/niftiorigin.png)
+
 The atlas's coordinate system respects this default and using input data with a different axes arrangement will most likely result in failed segmentations. For comparability reasons, we further advise downsampling the images to the resolution used in our study (12.5µm isotropically) prior to conversion and registration. We have provided an example dataset in the testBrain folder showing a correctly oriented and formated Nifty file. When setting the voxel dimensions, please note that Nifti uses **mm** as its unit. Wrongly set units will cause the segmentation to fail.
 
 #### Converting .tif to .nii using Matlab ####
@@ -34,7 +36,9 @@ niiImg = tiff2nii('/path/to/myImage.tiff', 'coronal', [0.012 0.012 0.012])
 ```matlab 
 view_nii(niiImg)
 ```
-{{:manuals:niiviewer.png?nolink&200|}}\\
+
+![Matlab Nii Viewer Image](https://github.com/SainsburyWellcomeCentre/aMAP/blob/master/src/main/resources/wikiImgs/niiviewer.png)
+
 If the axes are oriented correctly, the view should be as shown in the image. The size of the images shown depends on the size of the surrounding window, so they may appear stretched or distorted, which can be remedied by resizing the window. However, if any of the axes are flipped you must either flip them manually using
 ```matlab 
 flip(niiImg.img, 3);
