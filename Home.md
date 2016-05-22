@@ -1,9 +1,12 @@
+# aMAP Package Download
+The complete aMAP package, including the atlas used in the publication, binaries and test data is [available here](http://www.gatsby.ucl.ac.uk/~test/aMAP.tar.gz). 
+
 # A Manual for aMAP #
 Welcome to the aMAP companion guide. This guide contains all the information needed to perform automated mouse atlas propagation on full-brain 3D datasets.
 
 ## Prerequisites ##
 <note>Segmentation is a very CPU-intense process. A workstation computer (e.g. Mac Pro or Dell Precision) with at least 16GB of RAM is recommended.</note>
-The protocol has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, for which binaries are provided. The NiftyReg command line interface has been designed to also run on Windows, but this has not yet been tested by us and will require compilation from source. 
+aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, [for which binaries are provided](http://www.gatsby.ucl.ac.uk/~test/aMAP.tar.gz). The NiftyReg command line interface has been designed to also run on Windows, but this has not yet been tested by us and will require compilation from source. 
 The following software is necessary:
 
 ### Image Viewer ###
@@ -13,10 +16,10 @@ Necessary to check the output of the registration. Recommended are [Fiji/ImageJ]
 Since [NiftyReg](http://sourceforge.net/p/niftyreg/git/ci/master/tree/), the registration tool used for aMAP, has been originally developed with MRI data in mind, it does not read .tiff files, but requires data to be either in the [Analyze (.img/.hdr)](https://en.wikipedia.org/wiki/Analyze_%28imaging_software%29) or [Nifti (.nii, .nii.gz)](http://nifti.nimh.nih.gov/) format. These formats provide additional information about the origin, physical size and orientation of the data that is necessary for the image registration. Fiji or ICY can read and display Nifti files, as long as the [BioFormats](http://www.openmicroscopy.org/site/products/bio-formats) library is installed (BioFormats currently has a bug preventing it from reading large Nifti files, however a fix has been submitted, accepted and should be included in the next release). Nifti files can be generated and opened using [Matlab](http://www.mathworks.com). For the purpose of this publication, we used Matlab with the addition of the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image).
 
 ## Using aMAP ##
-The easiest way to use aMAP is to use the executable .jar file, which will provide a graphical interface to the whole process. The interface has been tested on Mac and Linux machines. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
+The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process. This interface has been tested on Mac and Linux machines. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
 
 ### Atlas Data ###
-aMAP has been verified using a smoothed version of the atlas developed by [Kim et al (2014)](http://www.cell.com/cell-reports/abstract/S2211-1247%2814%2901043-2). This atlas is bundled with this software package and can be found in the atlas subdirectory. The structure associations for the brightness values in the segmentation file are noted in the accompanying .csv file and follow the nomenclature of the [Allen Mouse Brain Atlas](http://mouse.brain-map.org/).
+aMAP has been verified using a smoothed version of the atlas developed by [Kim et al (2014)](http://www.cell.com/cell-reports/abstract/S2211-1247%2814%2901043-2). This atlas is bundled with aMAP and can be found in the atlas subdirectory. The structure associations for the brightness values in the segmentation file are noted in the accompanying .csv file and follow the nomenclature of the [Allen Mouse Brain Atlas](http://mouse.brain-map.org/).
 
 ### Data Preparation ###
 For the image registration to work, the image data needs to be in the Nifti format. The Nifti format defines the default origin of the coordinate system as the most ventral, posterior, left voxel of the dataset. The positive axes are pointing away from that point, with x being left/right, y posterior/anterior and z ventral/dorsal:
@@ -85,6 +88,7 @@ saveTiffStack(permute(outlines, [2 1 3]), '/path/to/myImageOutlines.tif');
 (You will need to adjust the path to your images accordingly.) The tiff can then be opened in e.g. Fiji/ImageJ and overlaid with the original image.
 
 ## Command-line based segmentation ##
+Instead of using the aMAP GUI, the registration can also be run by directly running the NiftyReg backend via the command line.
 <note>The following assumes the NiftyReg binaries have been globally installed (either by linking/copying them to an executable folder or using the "make install" command when compiling from source). If not, you will have to provide the full path to the binaries in the commands (e.g. /home/myusername/aMAP/niftyReg/bin/linux_x64/reg_f3d). Any files marked in angle brackets e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.</note>
 
 First, the average brain of the atlas dataset has to be registered to the downscaled version of the individual dataset in two steps:\\
@@ -116,12 +120,12 @@ Used to perform the actual image registration and transformation of the segmenta
 ```bash 
 git clone git://git.code.sf.net/p/niftyreg/git niftyreg-git
 ```
-which will download NiftyReg into a subfolder called niftyreg-git. Now change into that folder:
+which will download NiftyReg into a subfolder called niftyreg-git. To compile, first change into that folder:
 ```bash 
 cd niftyreg-git
 ```
 The exact version used in the publication, is the following: 390df2baaf809a625ed5afe0dbc81ca6a3f7c647 (commit 390df2baaf809a625ed5afe0dbc81ca6a3f7c647 on the master branch) This version is also provided in binary form in this package.\\
-Now make a new folder that will be used to build the program, change into it and start the configuration progress:
+Next, you will need to make a new folder that will be used to build the program, change into it and start the configuration progress:
 ```bash 
 mkdir build
 cd build
@@ -131,9 +135,9 @@ After a successful run, the cmake command will finish with a line similar to "--
 ```bash 
 make
 ```
-This can take a few minutes depending on the speed of your machine and will put the finished NiftyReg tools into the reg-apps subdirectory. If you want to install them globally (requires adminstrator rights), run
+This can take a few minutes depending on the speed of the computer. It will put the finished NiftyReg tools into the reg-apps subdirectory. If a global installation is needed (requires adminstrator rights), run
 ```bash 
 sudo make install
 ```
-and enter your user password.
-After building the binaries, they can also used in the graphical interface by providing the paths to the tools in the correct fields in the "Backend Settings" area. If the binaries were installed globally, it is enough to provide just the name of the program (as it would be typed into a command line, e.g. ''reg_aladin'')
+and enter your password when prompted.
+After building the binaries, they can also used by the aMAP graphical interface. The "Backend Settings" contains fields that allow to enter the full path to the NiftyReg binaries. If the binaries are installed globally, it is enough to provide just the name of the program (as it would be typed into a command line, e.g. ''reg_aladin'')
