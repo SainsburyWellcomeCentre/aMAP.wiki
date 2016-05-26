@@ -141,3 +141,6 @@ sudo make install
 ```
 and enter your password when prompted.
 After building the binaries, they can also used by the aMAP graphical interface. The "Backend Settings" contains fields that allow to enter the full path to the NiftyReg binaries. If the binaries are installed globally, it is enough to provide just the name of the program (as it would be typed into a command line, e.g. ''reg_aladin'')
+
+# Validation Pipeline
+The pipeline and manual segmentation data with which aMAP has been validated is [available here](https://github.com/SainsburyWellcomeCentre/aMAP_Validation/wiki)
