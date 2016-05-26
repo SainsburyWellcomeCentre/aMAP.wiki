@@ -30,7 +30,8 @@ The atlas's coordinate system respects this default and using input data with a 
 
 #### Converting .tif to .nii using Matlab ####
 <note>This paragraph assumes you have installed the Nifti toolkit for matlab (see Prerequisites)</note>
-To convert a .tif image to .nii, you can use our "tiff2nii" function (it is [available here](https://github.com/SainsburyWellcomeCentre/aMAP_validation/blob/master/helpers/tiff2nii.m), and depends on [this additional module](https://github.com/SainsburyWellcomeCentre/aMAP_validation/blob/master/externalModules/alex/fileIO/loadTiffStack.m):\\
+To convert a .tif image to .nii, you can use our "tiff2nii" function (it is [available here](https://github.com/SainsburyWellcomeCentre/aMAP_validation/blob/master/helpers/tiff2nii.m), and depends on [this additional module](https://github.com/SainsburyWellcomeCentre/aMAP_validation/blob/master/externalModules/alex/fileIO/loadTiffStack.m)):
+
 For a coronal tiff with an isometric voxel size of 12µm, the code would be\\
 ```matlab 
 niiImg = tiff2nii('/path/to/myImage.tiff', 'coronal', [0.012 0.012 0.012])
