@@ -10,7 +10,10 @@ aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, 
 The following software is necessary:
 
 ### Image Viewer ###
-Necessary to check the output of the registration. Recommended are [Fiji/ImageJ](http://fiji.sc/) or [ICY](http://icy.bioimageanalysis.org/).
+Necessary to check the output of the registration. Recommended are [Fiji/ImageJ](http://fiji.sc/) or [ICY](http://icy.bioimageanalysis.org/)
+
+
+**NOTE: Currently there is still a bug in the BioFormats library, that will likely prevent ImageJ and ICY from opening stitching results. Due to that, [Matlab](http://www.mathworks.com) with the addition of the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) is required to view the results or convert them to a format that ImageJ or ICY can read (see below)!**
 
 ### Input/Output File Conversion ###
 Since [NiftyReg](http://sourceforge.net/p/niftyreg/git/ci/master/tree/), the registration tool used for aMAP, has been originally developed with MRI data in mind, it does not read .tiff files, but requires data to be either in the [Analyze (.img/.hdr)](https://en.wikipedia.org/wiki/Analyze_%28imaging_software%29) or [Nifti (.nii, .nii.gz)](http://nifti.nimh.nih.gov/) format. These formats provide additional information about the origin, physical size and orientation of the data that is necessary for the image registration. Fiji or ICY can read and display Nifti files, as long as the [BioFormats](http://www.openmicroscopy.org/site/products/bio-formats) library is installed, however BioFormats currently has a bug preventing it from reading large Nifti files. We have submitted a bugfix which has been accepted and should be included in the upcoming release of BioFormats. Until then, we recommend using [Matlab](http://www.mathworks.com) with the addition of the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) to generate and open Nifti files.
@@ -18,6 +21,11 @@ Since [NiftyReg](http://sourceforge.net/p/niftyreg/git/ci/master/tree/), the reg
 ## Using aMAP ##
 The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process. This interface has been tested on Mac and Linux machines. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
 
+aMAP.jar can usually be started by double-clicking on it. If that doesn't work, you can start it from the command line by running
+```bash 
+java -jar /path/to/aMAP.jar
+```
+(with /path/to/ being replaced by the path to the .jar file).
 ### Atlas Data ###
 aMAP has been verified using a smoothed version of the atlas developed by [Kim et al (2014)](http://www.cell.com/cell-reports/abstract/S2211-1247%2814%2901043-2). This atlas is bundled with aMAP and can be found in the atlas subdirectory. The structure associations for the brightness values in the segmentation file are noted in the accompanying .csv file and follow the nomenclature of the [Allen Mouse Brain Atlas](http://mouse.brain-map.org/).
 
