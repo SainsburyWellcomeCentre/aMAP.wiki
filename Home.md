@@ -1,8 +1,8 @@
 # aMAP Package Download
-The complete aMAP package, including the atlas used in the publication, binaries and test data is [available here](http://www.gatsby.ucl.ac.uk/~test/aMAP.tar.gz). 
+aMAP consists of 3 packages: The [binaries for the registration software](http://www.gatsby.ucl.ac.uk/~test/aMAP_binaries.tar.gz), the [atlas used in the publication](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz) and [test data](http://www.gatsby.ucl.ac.uk/~test/testBrain.tar.gz).
 
 # A Manual for aMAP #
-Welcome to the aMAP companion guide. This guide contains all the information needed to perform automated mouse atlas propagation on full-brain 3D datasets.
+Welcome to the aMAP companion guide. This guide contains all the information needed to perform automated mouse atlas propagation on full-brain 3D datasets. If you have any questions regarding this manual or run into any issues trying to use aMAP, please contact me at Christian.Niedworok.12[at]ucl.ac.uk
 
 ## Prerequisites ##
 <note>Segmentation is a very CPU-intense process. A workstation computer (e.g. Mac Pro or Dell Precision) with at least 16GB of RAM is recommended.</note>
@@ -19,7 +19,7 @@ Necessary to check the output of the registration. Recommended are [Fiji/ImageJ]
 Since [NiftyReg](http://sourceforge.net/p/niftyreg/git/ci/master/tree/), the registration tool used for aMAP, has been originally developed with MRI data in mind, it does not read .tiff files, but requires data to be either in the [Analyze (.img/.hdr)](https://en.wikipedia.org/wiki/Analyze_%28imaging_software%29) or [Nifti (.nii, .nii.gz)](http://nifti.nimh.nih.gov/) format. These formats provide additional information about the origin, physical size and orientation of the data that is necessary for the image registration. Fiji or ICY can read and display Nifti files, as long as the [BioFormats](http://www.openmicroscopy.org/site/products/bio-formats) library is installed, however BioFormats currently has a bug preventing it from reading large Nifti files. We have submitted a bugfix which has been accepted and should be included in the upcoming release of BioFormats. Until then, we recommend using [Matlab](http://www.mathworks.com) with the addition of the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) to generate and open Nifti files.
 
 ## Using aMAP ##
-The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process. This interface has been tested on Mac and Linux machines. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
+The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP_binaries.tar.gz)). This interface has been tested on Mac and Linux machines. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
 
 aMAP.jar can usually be started by double-clicking on it. If that doesn't work, you can start it from the command line by running
 ```bash 
@@ -27,7 +27,7 @@ java -jar /path/to/aMAP.jar
 ```
 (with /path/to/ being replaced by the path to the .jar file).
 ### Atlas Data ###
-aMAP has been verified using a smoothed version of the atlas developed by [Kim et al (2014)](http://www.cell.com/cell-reports/abstract/S2211-1247%2814%2901043-2). This atlas is bundled with aMAP and can be found in the atlas subdirectory. The structure associations for the brightness values in the segmentation file are noted in the accompanying .csv file and follow the nomenclature of the [Allen Mouse Brain Atlas](http://mouse.brain-map.org/).
+aMAP has been verified using a smoothed version of the atlas developed by [Kim et al (2014)](http://www.cell.com/cell-reports/abstract/S2211-1247%2814%2901043-2), which is [available here](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz). The structure associations for the brightness values in the segmentation file are noted in the accompanying .csv file and follow the nomenclature of the [Allen Mouse Brain Atlas](http://mouse.brain-map.org/).
 
 ### Data Preparation ###
 For the image registration to work, the image data needs to be in the Nifti format. The Nifti format defines the default origin of the coordinate system as the most ventral, posterior, left voxel of the dataset. The positive axes are pointing away from that point, with x being left/right, y posterior/anterior and z ventral/dorsal:
