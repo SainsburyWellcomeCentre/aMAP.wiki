@@ -133,7 +133,10 @@ which will download NiftyReg into a subfolder called niftyreg-git. To compile, f
 ```bash 
 cd niftyreg-git
 ```
-The exact version used in the publication, is the following: 390df2baaf809a625ed5afe0dbc81ca6a3f7c647 (commit 390df2baaf809a625ed5afe0dbc81ca6a3f7c647 on the master branch) This version is also provided in binary form in this package.\\
+The exact version used in the publication, is the following: 83d8d1 (commit 83d8d1182ed4c227ce4764f1fdab3b1797eecd8d on the master branch) This version is also provided in binary form in this package, but can be specifically used after the above steps by executing
+```bash 
+git checkout 83d8d1182ed4c227ce4764f1fdab3b1797eecd8d
+```
 Next, you will need to make a new folder that will be used to build the program, change into it and start the configuration progress:
 ```bash 
 mkdir build
