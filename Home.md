@@ -1,5 +1,5 @@
 # aMAP Package Download
-aMAP consists of 3 packages: The [binaries for the registration software](http://www.gatsby.ucl.ac.uk/~test/aMAP_binaries.tar.gz), the [atlas used in the publication](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz) and [test data](http://www.gatsby.ucl.ac.uk/~test/testBrain.tar.gz).
+aMAP consists of 3 packages: The [binaries for the registration software](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz), the [atlas used in the publication](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz) and [test data](http://www.gatsby.ucl.ac.uk/~test/testBrain.tar.gz).
 
 # A Manual for aMAP #
 Welcome to the aMAP companion guide. This guide contains all the information needed to perform automated mouse atlas propagation on full-brain 3D datasets. If you have any questions regarding this manual or run into any issues trying to use aMAP, please contact me at Christian.Niedworok.12[at]ucl.ac.uk
