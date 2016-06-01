@@ -26,6 +26,8 @@ aMAP.jar can usually be started by double-clicking on it. If that doesn't work, 
 java -jar /path/to/aMAP.jar
 ```
 (with /path/to/ being replaced by the path to the .jar file).
+
+
 ### Atlas Data ###
 aMAP has been verified using a smoothed version of the atlas developed by [Kim et al (2014)](http://www.cell.com/cell-reports/abstract/S2211-1247%2814%2901043-2), which is [available here](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz). The structure associations for the brightness values in the segmentation file are noted in the accompanying .csv file and follow the nomenclature of the [Allen Mouse Brain Atlas](http://mouse.brain-map.org/).
 
@@ -90,11 +92,11 @@ Nifty data with invalid headers or wrong dimensions (e.g. voxel size of 12.5mm i
 ### Quality Control ###
 It is advisable to check all automated segmentations to ensure that the image registration worked correctly. A convenient way is to overlay the structure borders of the segmentations with the downscaled dataset that should be segmented. The outlines can be generated in matlab by first loading the segmentation file and then using our helper script to generate coronal outlines:
 ```matlab 
-segmentation=load_nii('/path/to/myImage.niiRES.nii');
+segmentation=load_nii('/path/to/myImage.niiSEGMENTATION.nii');
 outlines = makeMultiOutline(segmentation.img);
 saveTiffStack(permute(outlines, [2 1 3]), '/path/to/myImageOutlines.tif');
 ```
-(You will need to adjust the path to your images accordingly.) The tiff can then be opened in e.g. Fiji/ImageJ and overlaid with the original image.
+(You will need to adjust the path to your images accordingly.) The tiff can then be opened in e.g. Fiji/ImageJ and overlaid with the original image. Similarly, the registered average brain can be overlaid as well. It is stored as myimage.niiAVERAGE_TRANSFORMED.nii (where myimage.nii is the name of the original .nii file to be segmented)
 
 ## Command-line based segmentation ##
 Instead of using the aMAP GUI, the registration can also be run by directly running the NiftyReg backend via the command line.
