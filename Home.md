@@ -5,7 +5,7 @@ aMAP consists of 3 main packages and an additional package with matlab tools. Th
 Welcome to the aMAP companion guide. This guide contains all the information needed to perform automated mouse atlas propagation on full-brain 3D datasets. If you have any questions regarding this manual or run into any issues trying to use aMAP, please contact me at Christian.Niedworok.12[at]ucl.ac.uk
 
 ## Prerequisites ##
-<note>Segmentation is a very CPU-intense process. A workstation computer (e.g. Mac Pro or Dell Precision) **with at least 16GB of RAM** is necessary. For smooth viewing of .nii fils in matlab, we recommend **at least 24GB of RAM**</note>
+<note>Segmentation is a very CPU-intense process. A workstation computer (e.g. Mac Pro or Dell Precision) **with at least 16GB of RAM** is necessary. For smooth viewing of .nii fils in matlab, we recommend **at least 24GB of RAM**.</note>
 aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, [for which binaries are provided](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz). The NiftyReg command line interface has been designed to also run on Windows, but this has not yet been tested by us and will require compilation from source. 
 The following software is necessary:
 
