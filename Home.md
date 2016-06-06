@@ -110,7 +110,7 @@ view_nii(segmentation);
 In the near future, ImageJ and ICY should be able to open .nii files without requiring file conversion. In the meantime, .nii files can be converted to .tiff using Matlab (this section assumes you have installed our [matlab tools package](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip)):
 ```matlab 
 segmentation=load_nii('/path/to/myImage.niiSEGMENTATION.nii');
-saveTiffStack(permute(segmentation.img, [2 1 3]), '/path/to/myImage.niiSEGMENTATION.tif');
+saveTiffStack(uint16(permute(segmentation.img, [2 1 3])), '/path/to/myImage.niiSEGMENTATION.tif');
 ```
 
 ### Quality Control ###
