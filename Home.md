@@ -6,7 +6,7 @@ Welcome to the aMAP companion guide. This guide contains all the information nee
 
 ## Prerequisites ##
 <note>Segmentation is a very CPU-intense process. A workstation computer (e.g. Mac Pro or Dell Precision) with at least 16GB of RAM is recommended.</note>
-aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, [for which binaries are provided](http://www.gatsby.ucl.ac.uk/~test/aMAP.tar.gz). The NiftyReg command line interface has been designed to also run on Windows, but this has not yet been tested by us and will require compilation from source. 
+aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, [for which binaries are provided](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz). The NiftyReg command line interface has been designed to also run on Windows, but this has not yet been tested by us and will require compilation from source. 
 The following software is necessary:
 
 ### Image Viewer ###
@@ -58,10 +58,13 @@ When your Nifti file is correctly oriented, save it using
 ```matlab 
 save_nii(niiImg, '/path/to/myImage.nii')
 ```
-(you will need to adjust the path to your image accordingly).
+(you will need to adjust the path to your image accordingly). To load a saved .nii file in matlab use
+```matlab 
+myImage = load_nii('/path/to/myImage.nii')
+```
 
 ###Automated Segmentation###
-The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP_binaries.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
+The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
 
 aMAP.jar can usually be started by double-clicking on it. If that doesn't work, you can start it from the command line by running
 ```bash 
