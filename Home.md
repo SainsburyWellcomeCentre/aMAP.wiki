@@ -18,18 +18,10 @@ Necessary to check the output of the registration. Recommended are [Fiji/ImageJ]
 ### Input/Output File Conversion ###
 Since [NiftyReg](http://sourceforge.net/p/niftyreg/git/ci/master/tree/), the registration tool used for aMAP, has been originally developed with MRI data in mind, it does not read .tiff files, but requires data to be either in the [Analyze (.img/.hdr)](https://en.wikipedia.org/wiki/Analyze_%28imaging_software%29) or [Nifti (.nii, .nii.gz)](http://nifti.nimh.nih.gov/) format. These formats provide additional information about the origin, physical size and orientation of the data that is necessary for the image registration. Fiji or ICY can read and display Nifti files, as long as the [BioFormats](http://www.openmicroscopy.org/site/products/bio-formats) library is installed, however BioFormats currently has a bug preventing it from reading large Nifti files. We have submitted a bugfix which has been accepted and should be included in the upcoming release of BioFormats. Until then, we recommend using [Matlab](http://www.mathworks.com) with the addition of the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) to generate and open Nifti files.
 
-## Using aMAP ##
-The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP_binaries.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
-
-aMAP.jar can usually be started by double-clicking on it. If that doesn't work, you can start it from the command line by running
-```bash 
-java -jar /path/to/aMAP.jar
-```
-(with /path/to/ being replaced by the path to the .jar file).
-
-
 ### Atlas Data ###
 aMAP has been verified using a smoothed version of the atlas developed by [Kim et al (2014)](http://www.cell.com/cell-reports/abstract/S2211-1247%2814%2901043-2), which is [available here](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz). The structure associations for the brightness values in the segmentation file are noted in the accompanying .csv file and follow the nomenclature of the [Allen Mouse Brain Atlas](http://mouse.brain-map.org/).
+
+## Using aMAP ##
 
 ### Data Preparation ###
 For the image registration to work, the image data needs to be in the Nifti format. The Nifti format defines the default origin of the coordinate system as the most ventral, posterior, left voxel of the dataset. The positive axes are pointing away from that point, with x being left/right, y posterior/anterior and z ventral/dorsal:
@@ -67,6 +59,16 @@ When your Nifti file is correctly oriented, save it using
 save_nii(niiImg, '/path/to/myImage.nii')
 ```
 (you will need to adjust the path to your image accordingly).
+
+###Automated Segmentation###
+The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP_binaries.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
+
+aMAP.jar can usually be started by double-clicking on it. If that doesn't work, you can start it from the command line by running
+```bash 
+java -jar /path/to/aMAP.jar
+```
+(with /path/to/ being replaced by the path to the .jar file).
+
 ### Parameter Explanation ###
 The following parameters were used for the publication and are available, both through the graphical user interface and the command line tools. Parameters marked **aladin** concern the affine registration step, **f3d** parameters are used for the free-form registration and **transform** parameters concern the transformation of the atlas segmentation. Parameters marked **all** are applicable to all steps of the registration:
 
@@ -89,6 +91,29 @@ Additional Details about the underlying algorithms can be found in **Modat, M. e
 ### Known issues with the graphical interface ####
 Nifty data with invalid headers or wrong dimensions (e.g. voxel size of 12.5mm instead of 12 microns) can cause reg_aladin to crash with a segfault, which prevents the error log from being written.
 
+## Working with the result ##
+### Output files ###
+When run from the graphical interface, aMAP will produce the following output files (myImage.nii is used as a placeholder for the dataset that is to be segmented):
+* **myImage.niiAVERAGE_TRANSFORMED.nii** The average brain registered onto myImage.nii
+* **myImage.niiSEGMENTATION.nii** The automated segmentation of myImage.nii
+* **myImage.niiAFF.txt** The transformation matrix describing the affine registration of the average brin to myImage.nii
+* **myImage.niiCPP.nii** The the control-point grid describing the complete (affine and free-form) registration of the average brain to myImage.nii
+
+### Viewing .nii files in Matlab ###
+As described above, [Matlab](http://www.mathworks.com) with the addition of the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) can be used to work with and view .nii files. To open and view e.g. the segmentation, use
+```matlab 
+segmentation=load_nii('/path/to/myImage.niiSEGMENTATION.nii');
+view_nii(segmentation);
+```
+
+### Converting .nii files to .tiff using Matlab ###
+In the near future, ImageJ and ICY should be able to open .nii files without requiring file conversion. In the meantime, .nii files can be converted to .tiff using Matlab:
+```matlab 
+segmentation=load_nii('/path/to/myImage.niiSEGMENTATION.nii');
+saveTiffStack(permute(segmentation.img, [2 1 3]), '/path/to/myImage.niiSEGMENTATION.tif');
+```
+[saveTiffStack.m is available here.](https://github.com/SainsburyWellcomeCentre/aMAP_validation/blob/master/externalModules/alex/fileIO/saveTiffStack.m)
+
 ### Quality Control ###
 It is advisable to check all automated segmentations to ensure that the image registration worked correctly. A convenient way is to overlay the structure borders of the segmentations with the downscaled dataset that should be segmented. The outlines can be generated in matlab by first loading the segmentation file and then using our helper script to generate coronal outlines:
 ```matlab 
@@ -96,7 +121,7 @@ segmentation=load_nii('/path/to/myImage.niiSEGMENTATION.nii');
 outlines = makeMultiOutline(segmentation.img);
 saveTiffStack(permute(outlines, [2 1 3]), '/path/to/myImageOutlines.tif');
 ```
-(You will need to adjust the path to your images accordingly.) The tiff can then be opened in e.g. Fiji/ImageJ and overlaid with the original image. Similarly, the registered average brain can be overlaid as well. It is stored as myimage.niiAVERAGE_TRANSFORMED.nii (where myimage.nii is the name of the original .nii file to be segmented)
+(You will need to adjust the path to your images accordingly.) The tiff can then be opened in e.g. Fiji/ImageJ and overlaid with the original image. Similarly, the registered average brain can be overlaid as well. It is stored as myimage.niiAVERAGE_TRANSFORMED.nii (where myimage.nii is the name of the original .nii file to be segmented). [saveTiffStack.m is available here](https://github.com/SainsburyWellcomeCentre/aMAP_validation/blob/master/externalModules/alex/fileIO/saveTiffStack.m) and [makeMultiOutline.m can be downloaded from this link](https://github.com/SainsburyWellcomeCentre/aMAP_validation/blob/master/helpers/makeMultiOutline.m)
 
 ## Command-line based segmentation ##
 Instead of using the aMAP GUI, the registration can also be run by directly running the NiftyReg backend via the command line.
