@@ -118,7 +118,7 @@ It is advisable to check all automated segmentations to ensure that the image re
 ```matlab 
 segmentation=load_nii('/path/to/myImage.niiSEGMENTATION.nii');
 outlines = makeMultiOutline(segmentation.img);
-saveTiffStack(permute(outlines, [2 1 3]), '/path/to/myImageOutlines.tif');
+saveTiffStack(uint16(permute(outlines, [2 1 3])), '/path/to/myImageOutlines.tif');
 ```
 (You will need to adjust the path to your images accordingly.) The tiff can then be opened in e.g. Fiji/ImageJ and overlaid with the original image. Similarly, the registered average brain can be overlaid as well. It is stored as myimage.niiAVERAGE_TRANSFORMED.nii (where myimage.nii is the name of the original .nii file to be segmented).
 
