@@ -29,6 +29,10 @@ We have also compiled a package to make working with .nii files in Matlab easier
 aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, [for which binaries are provided](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz). The NiftyReg command line interface has been designed to also run on Windows, but this has not yet been tested by us and will require compilation from source. 
 The following software is necessary:
 
+### Java ###
+The program is written in java7 and requires an appropriate JRE/JDK
+**CHECK THAT BIT AND PROVIDE LINK FOR DIFFERENT PLATFORMS**.
+
 ### Image Viewer ###
 Necessary to check the output of the registration. Recommended are [Fiji/ImageJ](http://fiji.sc/) or [ICY](http://icy.bioimageanalysis.org/)
 
