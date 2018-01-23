@@ -1,8 +1,26 @@
-# aMAP Package Download
-aMAP consists of 3 main packages and an additional package with matlab tools. The main packages are the [binaries for the registration software](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz), the [atlas used in the publication](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz) and [test data](http://www.gatsby.ucl.ac.uk/~test/testBrain.tar.gz). To use aMAP, unpack the binaries into any directory. This will create a new folder called **aMAP-0.0.1**. Into this folder, uncompress the atlas and, if needed, the test data. This will create respective subfolders containing the relevant data. We have also compiled a package to make working with .nii files in Matlab easier. It contains the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) and a few additional helper functions used in this manual [and can be downloaded here](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip). The Matlab tools package can be extracted anywhere, but it will have to be added to matlab's search path (including subfolders).
-
 # A Manual for aMAP #
 Welcome to the aMAP companion guide. This guide contains all the information needed to perform automated mouse atlas propagation on full-brain 3D datasets. If you have any questions regarding this manual or run into any issues trying to use aMAP, please contact me at Christian.Niedworok.12[at]ucl.ac.uk
+
+# What is aMAP
+aMAP is a tool for optimized automated mouse atlas propagation based on clinical registration software (NiftyReg) for anatomical segmentation of high-resolution 3D fluorescence images of the adult mouse brain. aMAP permits propagation of a 3D mouse atlas of the entire adult mouse brain in 40 min and its accuracy and reliability is shown to be on par with expert human raters. [Publication](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4941048/).
+
+aMAP, internally uses and provides a graphical front-end to [NiftyReg](http://cmictig.cs.ucl.ac.uk/research/software/software-nifty/niftyreg) (a rapid image registration toolkit, originally developed for human MRI data), that we modified to enable rapid processing of high-resolution 3D light microscopy data. NiftyReg being originally devloped for MRI, it uses the Neuroimaging Informatics Technology Initiative (NIfTI) image format which uses the extension .nii and is thus often referred as such.
+
+aMAP consists of 3 main packages and an additional package with matlab tools to work with .nii images.
+The main packages are:
+* [the binaries for the registration software](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz)
+* [the atlas used in the publication](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz)
+* [test data](http://www.gatsby.ucl.ac.uk/~test/testBrain.tar.gz).
+
+# Installing aMAP
+First see the prerequisites section below for a list of hardware and software requirements.
+
+To install aMAP:
+1. Download the above packages
+2. Unpack the first (registration binaries) into any directory. This will create a new folder called **aMAP-0.0.1**.
+3. Into this folder, uncompress the atlas and, if needed, the test data. This will create respective subfolders containing the relevant data.
+
+We have also compiled a package to make working with .nii files in Matlab easier [(download here)](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip). It contains the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) and a few additional helper functions used in this manual. The Matlab tools package can be extracted anywhere, but it will have to be added to matlab's search path (including subfolders).
 
 ## Prerequisites ##
 <note>Segmentation is a very CPU-intense process. A workstation computer (e.g. Mac Pro or Dell Precision) **with at least 16GB of RAM** is necessary. For smooth viewing of .nii fils in matlab, we recommend **at least 24GB of RAM**.</note>
