@@ -65,7 +65,7 @@ java -jar /path/to/aMAP.jar
 (with /path/to/ being replaced by the path to the .jar file).
 
 ### Parameter Explanation ###
-For novice users, the following parameters should be sufficient to get started. For more advanced users, please read [this page]() listing all the available parameters in detail.
+For novice users, the following parameters should be sufficient to get started. For more advanced users, please read [this page](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Parameters-detail) listing all the available parameters in detail.
 
   * **-ref** (all) The "reference" image, the image that remains unchanged during the registration. This parameter is set to the downscaled brain that is to be segmented.
   * **-flo** (all) The "floating" image, the image that is morphed to increase similarity to the reference. This parameter is set to the average brain belonging to the atlas (aladin/f3d) or the atlas itself (resample).
