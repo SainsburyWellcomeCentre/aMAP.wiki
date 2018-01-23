@@ -4,7 +4,7 @@ Welcome to the aMAP companion guide. This guide contains all the information nee
 # What is aMAP
 aMAP is a tool for optimized automated mouse atlas propagation based on clinical registration software (NiftyReg) for anatomical segmentation of high-resolution 3D fluorescence images of the adult mouse brain. aMAP permits propagation of a 3D mouse atlas of the entire adult mouse brain in 40 min and its accuracy and reliability is shown to be on par with expert human raters. [Publication](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4941048/).
 
-aMAP, internally uses and provides a graphical front-end to [NiftyReg](http://cmictig.cs.ucl.ac.uk/research/software/software-nifty/niftyreg) (a rapid image registration toolkit, originally developed for human MRI data), that we modified to enable rapid processing of high-resolution 3D light microscopy data. NiftyReg being originally devloped for MRI, it uses the Neuroimaging Informatics Technology Initiative (NIfTI) image format which uses the extension .nii and is thus often referred as such.
+aMAP, internally uses and provides a graphical front-end to [NiftyReg](http://cmictig.cs.ucl.ac.uk/research/software/software-nifty/niftyreg) (a rapid image registration toolkit, originally developed for human MRI data), that we modified to enable rapid processing of high-resolution 3D light microscopy data. NiftyReg being originally devloped for MRI data, it uses the Neuroimaging Informatics Technology Initiative (NIfTI) image format which is often referred to by its .nii file extension.
 
 aMAP consists of 3 main packages and an additional package with matlab tools to work with .nii images.
 The main packages are:
