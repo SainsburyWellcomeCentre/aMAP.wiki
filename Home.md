@@ -41,11 +41,11 @@ Since [NiftyReg](http://sourceforge.net/p/niftyreg/git/ci/master/tree/), the reg
 ## Using aMAP ##
 
 ### Data Preparation ###
-For the image registration to work, the image data needs to be in the Nifti format. The Nifti format defines the default origin of the coordinate system as the most ventral, posterior, left voxel of the dataset. The positive axes are pointing away from that point, with x being left/right, y posterior/anterior and z ventral/dorsal:
+For the image registration to work, the image data needs to be in the Nifti format. The **Nifti format defines the default origin of the coordinate system as the most ventral, posterior, left voxel** of the dataset. The positive axes are pointing away from that point, with x being left/right, y posterior/anterior and z ventral/dorsal:
 
 ![Nifti Origin Illustration](https://github.com/SainsburyWellcomeCentre/aMAP/blob/master/src/main/resources/wikiImgs/niftiorigin.png)
 
-The atlas's coordinate system respects this default and using input data with a different axes arrangement will most likely result in failed segmentations. For comparability reasons, we further advise downsampling the images to the resolution used in our study (12.5µm isotropically) prior to conversion and registration. We have provided an example dataset in the testBrain folder showing a correctly oriented and formated Nifty file. When setting the voxel dimensions, please note that Nifti uses **mm** as its unit. Wrongly set units will cause the segmentation to fail.
+The atlas's coordinate system respects this default and **using input data with a different axes arrangement will most likely result in failed segmentations**. For comparability reasons, we further advise downsampling the images to the resolution used in our study (12.5µm isotropically) prior to conversion and registration. We have provided an example dataset in the testBrain folder showing a correctly oriented and formated Nifty file. When setting the voxel dimensions, please note that **Nifti uses **mm** as its unit. Wrongly set units will cause the segmentation to fail**.
 
 #### Converting .tif to .nii using Matlab ####
 <note>This paragraph assumes you have installed our [matlab tools package](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip) (see Prerequisites)</note>
