@@ -47,8 +47,8 @@ For the image registration to work, the image data needs to be in the Nifti form
 
 The atlas's coordinate system respects this default and **using input data with a different axes arrangement will most likely result in failed segmentations**. For comparability reasons, we further advise downsampling the images to the resolution used in our study (12.5µm isotropically) prior to conversion and registration. We have provided an example dataset in the testBrain folder showing a correctly oriented and formated Nifty file. When setting the voxel dimensions, please note that **Nifti uses **mm** as its unit. Wrongly set units will cause the segmentation to fail**.
 
-#### Converting .tif to .nii using Matlab ####
-[See this page](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Converting-.tif-to-.nii-using-Matlab)
+
+[**Converting .tif to .nii using Matlab**](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Converting-.tif-to-.nii-using-Matlab)
 
 
 ### Automated Segmentation ###
