@@ -1,4 +1,3 @@
-## Converting .tif to .nii using Matlab ##
 <note>This paragraph assumes you have installed our [matlab tools package](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip) (see Prerequisites)</note>
 To convert a .tif image to .nii, you can use our "tiff2nii" function:
 
