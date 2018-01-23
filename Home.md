@@ -48,37 +48,8 @@ For the image registration to work, the image data needs to be in the Nifti form
 The atlas's coordinate system respects this default and **using input data with a different axes arrangement will most likely result in failed segmentations**. For comparability reasons, we further advise downsampling the images to the resolution used in our study (12.5µm isotropically) prior to conversion and registration. We have provided an example dataset in the testBrain folder showing a correctly oriented and formated Nifty file. When setting the voxel dimensions, please note that **Nifti uses **mm** as its unit. Wrongly set units will cause the segmentation to fail**.
 
 #### Converting .tif to .nii using Matlab ####
-<note>This paragraph assumes you have installed our [matlab tools package](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip) (see Prerequisites)</note>
-To convert a .tif image to .nii, you can use our "tiff2nii" function:
+[See this page](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Converting-.tif-to-.nii-using-Matlab)
 
-For a coronal tiff with an isometric voxel size of 12µm, the code would be\\
-```matlab 
-niiImg = tiff2nii('/path/to/myImage.tiff', 'coronal', [0.012 0.012 0.012])
-```
-(you will need to adjust the path to your image accordingly). To view the resulting image, use the view_nii command:
-```matlab 
-view_nii(niiImg)
-```
-
-![Matlab Nii Viewer Image](https://github.com/SainsburyWellcomeCentre/aMAP/blob/master/src/main/resources/wikiImgs/niiviewer.png)
-
-If the axes are oriented correctly, the view should be as shown in the image. The size of the images shown depends on the size of the surrounding window, so they may appear stretched or distorted, which can be remedied by resizing the window. However, if any of the axes are flipped you must either flip them manually using
-```matlab 
-flip(niiImg.img, 3);
-```
-with the number 3 representing the Axis to flip in the **output** image. Alternatively, you can recreate the nii adding any combination of the following flags: 'flipX', 'flipY', 'flipZ'; e.g.
-```matlab 
-niiImg = tiff2nii('/path/to/myImage.tiff', 'coronal', [0.012 0.012 0.012], 'flipX', 'flipZ')
-```
-In the above command, the axis names refer to axes in the **input** image.\\
-When your Nifti file is correctly oriented, save it using
-```matlab 
-save_nii(niiImg, '/path/to/myImage.nii')
-```
-(you will need to adjust the path to your image accordingly). To load a saved .nii file in matlab use
-```matlab 
-myImage = load_nii('/path/to/myImage.nii')
-```
 
 ### Automated Segmentation ###
 The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
