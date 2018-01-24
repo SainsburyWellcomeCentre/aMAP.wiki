@@ -112,8 +112,13 @@ saveTiffStack(uint16(permute(outlines, [2 1 3])), '/path/to/myImageOutlines.tif'
 ## Command-line based segmentation ##
 Instead of using the aMAP GUI, the registration can also be run by directly running the NiftyReg backend via the command line. The niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems.
 
+**The following assumes these binaries are available in the path (i.e. they can be started by typing the command in the terminal from any folder). If not you will need to provide the full path to the commands (e.g. /home/myusername/aMAP/niftyReg/bin/linux_x64/reg_f3d).**
+This can be achieved by any of the following methods:
+1. Linking/copying them to an executable folder like /usr/bin/
+2. Using the "make install" command when [compiling from source](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Compiling-from-source))
+3. Adding the path manually by exporting through the ~/.bashrc or ~/.bash_profile for linux and Mac users respectively.
 
-**NOTE: The following assumes the NiftyReg binaries have been globally installed (either by linking/copying them to an executable folder like /usr/bin/ or using the "make install" command when [compiling from source](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Compiling-from-source)) or added to the path through the ~/.bashrc or ~/.bash_profile for linux and Mac users respectively. If not, you will have to provide the full path to the binaries in the commands (e.g. /home/myusername/aMAP/niftyReg/bin/linux_x64/reg_f3d). Any files marked in angle brackets e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.**
+Any files marked in angle brackets e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.**
 
 First, the average brain of the atlas dataset has to be registered to the downscaled version of the individual dataset in two steps:\\
 First the affine registration:
