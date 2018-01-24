@@ -80,9 +80,9 @@ Nifty data with invalid headers or wrong dimensions (e.g. voxel size of 12.5mm i
 ## Working with the result ##
 ### Output files ###
 When run from the graphical interface, aMAP will produce the following output files (myImage.nii is used as a placeholder for the dataset that is to be segmented):
-* **myImage.niiAVERAGE_TRANSFORMED.nii** The average brain registered onto myImage.nii
+* **myImage.niiAVERAGE_TRANSFORMED.nii** The average brain registered onto myImage.nii (_-res_ above)
 * **myImage.niiSEGMENTATION.nii** The automated segmentation of myImage.nii
-* **myImage.niiAFF.txt** The transformation matrix describing the affine registration of the average brain to myImage.nii
+* **myImage.niiAFF.txt** The transformation matrix describing the affine registration of the average brain to myImage.nii (_-aff_ above)
 * **myImage.niiCPP.nii** The the control-point grid describing the complete (affine and free-form) registration of the average brain to myImage.nii
 
 ### Viewing .nii files in Matlab ###
