@@ -58,7 +58,7 @@ The atlas's coordinate system respects this default and **using input data with 
 ### Using the Graphical User Interface ###
 The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. If you would rather use the command line interface, see the corresponding section below.
 
-If your java installation is done correctly, aMAP.jar should be started by double-clicking on it. If that doesn't work, you can start it from the command line by running
+If your java installation is done correctly, **aMAP should start when double-clicking on aMAP.jar**. If that doesn't work, you can start it from the command line by running
 ```bash 
 java -jar /path/to/aMAP.jar
 ```
