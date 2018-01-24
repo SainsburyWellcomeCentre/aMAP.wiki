@@ -100,7 +100,7 @@ saveTiffStack(uint16(permute(segmentation.img, [2 1 3])), '/path/to/myImage.niiS
 ```
 
 ### Quality Control ###
-It is advisable to check all automated segmentations to ensure that the image registration worked correctly. A convenient way is to overlay the structure borders of the segmentations with the downscaled dataset that should be segmented. The outlines can be generated in matlab by first loading the segmentation file and then using our helper script to generate coronal outlines (this section assumes you have installed our [matlab tools package](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip)):
+It is advisable to check all automated segmentations to ensure that the image registration worked correctly. A convenient way is to overlay the structure borders of the segmentations (e.g. myImage.niiSEGMENTATION.nii) with the downscaled dataset that should be segmented (_-ref_ above). The outlines can be generated in matlab by first loading the segmentation file and then using our helper script to generate coronal outlines (this section assumes you have installed our [matlab tools package](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip)):
 ```matlab 
 segmentation=load_nii('/path/to/myImage.niiSEGMENTATION.nii');
 outlines = makeMultiOutline(segmentation.img);
