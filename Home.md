@@ -25,7 +25,7 @@ To install aMAP:
 We have also compiled a package to make working with .nii files in Matlab easier [(download here)](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip). It contains the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) and a few additional helper functions used in this manual. The Matlab tools package can be extracted anywhere, but it will have to be added to matlab's search path (including subfolders).
 
 ## Prerequisites ##
-<note>Segmentation requires a powerful machine. A workstation computer (e.g. Mac Pro or Dell Precision) **with at least 16GB of RAM** is necessary. For smooth viewing of .nii fils in matlab, we recommend **at least 24GB of RAM**.</note>
+** NOTE: Segmentation requires a powerful machine. A workstation computer (e.g. Mac Pro or Dell Precision) **with at least 16GB of RAM** is necessary. For smooth viewing of .nii fils in matlab, we recommend **at least 24GB of RAM**.**
 aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, [for which binaries are provided](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz). The NiftyReg command line interface has been designed to also run on Windows, but this has not yet been tested by us and will require compilation from source. 
 The following software is necessary:
 
