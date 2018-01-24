@@ -25,7 +25,8 @@ To install aMAP:
 We have also compiled a package to make working with .nii files in Matlab easier [(download here)](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip). It contains the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) and a few additional helper functions used in this manual. The Matlab tools package can be extracted anywhere, but it will have to be added to matlab's search path (including subfolders).
 
 ## Prerequisites ##
-** NOTE: Segmentation requires a powerful machine. A workstation computer (e.g. Mac Pro or Dell Precision) **with at least 16GB of RAM** is necessary. For smooth viewing of .nii fils in matlab, we recommend **at least 24GB of RAM**.**
+NOTE: Segmentation requires a powerful machine. A workstation computer (e.g. Mac Pro or Dell Precision) **with at least 16GB of RAM** is necessary. For smooth viewing of .nii fils in matlab, we recommend **at least 24GB of RAM**.
+
 aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, [for which binaries are provided](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz). The NiftyReg command line interface has been designed to also run on Windows, but this has not yet been tested by us and will require compilation from source. 
 The following software is necessary:
 
@@ -112,7 +113,7 @@ saveTiffStack(uint16(permute(outlines, [2 1 3])), '/path/to/myImageOutlines.tif'
 Instead of using the aMAP GUI, the registration can also be run by directly running the NiftyReg backend via the command line. The niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems.
 
 
-**NOTE: The following assumes the NiftyReg binaries have been globally installed (either by linking/copying them to an executable folder like /usr/bin/ or using the "make install" command when [compiling from source](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Compiling-from-source)) or added to the path through the ~/.bashrc or ~/.bash_profile for linux and Mac users respectively. If not, you will have to provide the full path to the binaries in the commands (e.g. /home/myusername/aMAP/niftyReg/bin/linux_x64/reg_f3d). Any files marked in angle brackets e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.
+**NOTE: The following assumes the NiftyReg binaries have been globally installed (either by linking/copying them to an executable folder like /usr/bin/ or using the "make install" command when [compiling from source](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Compiling-from-source)) or added to the path through the ~/.bashrc or ~/.bash_profile for linux and Mac users respectively. If not, you will have to provide the full path to the binaries in the commands (e.g. /home/myusername/aMAP/niftyReg/bin/linux_x64/reg_f3d). Any files marked in angle brackets e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.**
 
 First, the average brain of the atlas dataset has to be registered to the downscaled version of the individual dataset in two steps:\\
 First the affine registration:
