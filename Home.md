@@ -1,7 +1,7 @@
 # A Manual for aMAP #
 Welcome to the aMAP companion guide. This guide contains all the information needed to perform automated mouse atlas propagation on full-brain 3D datasets. If you have any questions regarding this manual or run into any issues trying to use aMAP, please contact me at Christian.Niedworok.12[at]ucl.ac.uk
 
-# What is aMAP
+# What is aMAP #
 aMAP is a tool for optimized automated mouse atlas propagation based on clinical registration software (NiftyReg) for anatomical segmentation of high-resolution 3D fluorescence images of the adult mouse brain. aMAP permits propagation of a 3D mouse atlas of the entire adult mouse brain in 40 min and its accuracy and reliability is shown to be on par with expert human raters. [Publication](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4941048/).
 
 aMAP, internally uses and provides a graphical front-end to [NiftyReg](http://cmictig.cs.ucl.ac.uk/research/software/software-nifty/niftyreg) (a rapid image registration toolkit, originally developed for human MRI data), that we modified to enable rapid processing of high-resolution 3D light microscopy data. NiftyReg being originally devloped for MRI data, it uses the Neuroimaging Informatics Technology Initiative (NIfTI) image format which is often referred to by its .nii file extension.
@@ -14,7 +14,7 @@ The main packages are:
 * [the atlas used in the publication](http://www.gatsby.ucl.ac.uk/~test/atlas.tar.gz)
 * [test data](http://www.gatsby.ucl.ac.uk/~test/testBrain.tar.gz).
 
-# Installing aMAP
+# Installing aMAP #
 First see the prerequisites section below for a list of hardware and software requirements.
 
 To install aMAP:
@@ -43,9 +43,9 @@ Necessary to check the output of the registration. Recommended are [Fiji/ImageJ]
 ### Input/Output File Conversion ###
 Since [NiftyReg](http://sourceforge.net/p/niftyreg/git/ci/master/tree/), the registration tool used for aMAP, has been originally developed with MRI data in mind, it does not read .tiff files, but requires data to be either in the [Analyze (.img/.hdr)](https://en.wikipedia.org/wiki/Analyze_%28imaging_software%29) or [Nifti (.nii, .nii.gz)](http://nifti.nimh.nih.gov/) format. These formats provide additional information about the origin, physical size and orientation of the data that is necessary for the image registration. Fiji or ICY can read and display Nifti files, as long as the [BioFormats](http://www.openmicroscopy.org/site/products/bio-formats) library is installed, however BioFormats currently has a bug preventing it from reading large Nifti files. We have submitted a bugfix which has been accepted and should be included in the upcoming release of BioFormats. Until then, we recommend using [Matlab](http://www.mathworks.com) with the addition of the [Nifti/Analyze toolkit](http://www.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image) (which is also part of our [matlab tools package](http://www.gatsby.ucl.ac.uk/~test/matlabTools.zip) to generate and open Nifti files.
 
-## Using aMAP ##
+# Using aMAP #
 
-### Data Preparation ###
+## Data Preparation ##
 For the image registration to work, the image data needs to be in the Nifti format. The **Nifti format defines the default origin of the coordinate system as the most ventral, posterior, left voxel** of the dataset. The positive axes are pointing away from that point, with x being left/right, y posterior/anterior and z ventral/dorsal:
 
 ![Nifti Origin Illustration](https://github.com/SainsburyWellcomeCentre/aMAP/blob/master/src/main/resources/wikiImgs/niftiorigin.png)
@@ -56,7 +56,7 @@ The atlas's coordinate system respects this default and **using input data with 
 [**Converting .tif to .nii using Matlab**](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Converting-.tif-to-.nii-using-Matlab)
 
 
-### Using the Graphical User Interface ###
+## Using the Graphical User Interface ##
 The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. If you would rather use the command line interface, see the corresponding section below.
 
 If your java installation is done correctly, **aMAP should start when double-clicking on aMAP.jar**. If that doesn't work, you can start it from the command line by running
@@ -112,13 +112,16 @@ saveTiffStack(uint16(permute(outlines, [2 1 3])), '/path/to/myImageOutlines.tif'
 ## Command-line based segmentation ##
 Instead of using the aMAP GUI, the registration can also be run by directly running the NiftyReg backend via the command line. The niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems.
 
+### Prerequisites ###
 **The following assumes these binaries are available in the path** (i.e. they can be started by typing the command in the terminal from any folder). **If not you will need to provide the full path to the commands** (e.g. /home/myusername/aMAP/niftyReg/bin/linux_x64/reg_f3d).
+
 This can be achieved by any of the following methods:
 1. Linking/copying them to an executable folder like /usr/bin/
 2. Using the "make install" command when [compiling from source](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Compiling-from-source))
 3. Adding the path manually by exporting through the ~/.bashrc or ~/.bash_profile for linux and Mac users respectively.
 
-Any files marked in angle brackets e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.**
+### Instructions ###
+Any files marked in angle brackets in the instructions below e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.
 
 First, the average brain of the atlas dataset has to be registered to the downscaled version of the individual dataset in two steps:\\
 First the affine registration:
@@ -134,7 +137,7 @@ Finally, the combined transformation has to be applied to the atlas segmentation
 reg_resample -ref <MyDownscaledDataset.nii> -flo <Kim_ORL_ARA_v2.3_Segmentation_Smoothed.nii> -cpp <MyDownscaledDatasetCPP.nii> -res <MyDownscaledDataset_SEGMENTATION.nii> -inter 0
 ```
 
-## Compilation from source ##
+# Compilation from source #
 Detailed instructions can be found [here](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Compiling-from-source)
 
 # Validation Pipeline
