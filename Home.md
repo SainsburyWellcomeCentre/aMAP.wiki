@@ -123,12 +123,13 @@ This can be achieved by any of the following methods:
 ### Instructions ###
 Any files marked in angle brackets in the instructions below e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.
 
-First, the average brain of the atlas dataset has to be registered to the downscaled version of the individual dataset in two steps:\\
-First the affine registration:
+First, the average brain of the atlas dataset has to be registered to the downscaled version of the individual dataset in two steps:
+
+1. **The affine registration** (This is the most time-consuming step and will produce the output the transformation matrix to <MyDownscaledDatasetAFF.txt>.):
 ```bash 
 reg_aladin -ref <MyDownscaledDataset.nii> -flo <Kim_OstenRef_ARA_v2_Average_Brain.nii> -ln 6 -lp 5 -aff <MyDownscaledDatasetAFF.txt>
 ```
-This is the most time-consuming step and will produce the output the transformation matrix to <MyDownscaledDatasetAFF.txt>. This matrix is now used by the free-form registration:
+2. **The free-form registration** using the transformation matrix output by the command above:
 ```bash 
 reg_f3d -ref <MyDownscaledDataset.nii> -flo <Kim_OstenRef_ARA_v2_Average_Brain.nii> -ln 6 -lp 4 -be 0.95 -smooR -1 -smooF -1 --fbn 128 --rbn 128 -sx -10 -aff <MyDownscaledDatasetAFF.txt> -cpp <MyDownscaledDatasetCPP.nii>
 ```
