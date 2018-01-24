@@ -55,8 +55,8 @@ The atlas's coordinate system respects this default and **using input data with 
 [**Converting .tif to .nii using Matlab**](https://github.com/SainsburyWellcomeCentre/aMAP/wiki/Converting-.tif-to-.nii-using-Matlab)
 
 
-### Automated Segmentation ###
-The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. Alternatively, the niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems. Finally, NiftyReg can be compiled from source (see below).
+### Using the Graphical User Interface ###
+The easiest way to do automated segmentation is to use the **aMAP.jar** executable, which will provide a graphical interface to the whole process (part of the [aMAP binaries package](http://www.gatsby.ucl.ac.uk/~test/aMAP-0.0.1.tar.gz)). This interface has been tested on Mac and Linux machines. It is programmed in Java 7 and will require an adequate JRE/JDK. If you would rather use the command line interface, see the corresponding section below.
 
 If your java installation is done correctly, aMAP.jar should be started by double-clicking on it. If that doesn't work, you can start it from the command line by running
 ```bash 
@@ -109,7 +109,7 @@ saveTiffStack(uint16(permute(outlines, [2 1 3])), '/path/to/myImageOutlines.tif'
 (You will need to adjust the path to your images accordingly.) The tiff can then be opened in e.g. Fiji/ImageJ and overlaid with the original image. Similarly, the registered average brain can be overlaid as well. It is stored as myimage.niiAVERAGE_TRANSFORMED.nii (where myimage.nii is the name of the original .nii file to be segmented).
 
 ## Command-line based segmentation ##
-Instead of using the aMAP GUI, the registration can also be run by directly running the NiftyReg backend via the command line.
+Instead of using the aMAP GUI, the registration can also be run by directly running the NiftyReg backend via the command line. The niftyReg/bin folder contains subdirectories with the NiftyReg command line binaries for Linux and Mac systems.
 <note>The following assumes the NiftyReg binaries have been globally installed (either by linking/copying them to an executable folder like /usr/bin/ or using the "make install" command when compiling from source) or added to the path through the ~/.bashrc or ~/.bash_profile for linux and Mac users respectively. If not, you will have to provide the full path to the binaries in the commands (e.g. /home/myusername/aMAP/niftyReg/bin/linux_x64/reg_f3d). Any files marked in angle brackets e.g. <MyDownscaledDataset.nii> are placeholders which need to be replaced with the full path to the relevant file.</note>
 
 First, the average brain of the atlas dataset has to be registered to the downscaled version of the individual dataset in two steps:\\
