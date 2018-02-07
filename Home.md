@@ -31,8 +31,7 @@ aMAP has been tested on Mac (OS X Yosemite) and Linux (Debian Jessie) machines, 
 The following software is necessary:
 
 ### Java ###
-The program is written in java7 and requires an appropriate JRE/JDK
-**CHECK THAT BIT AND PROVIDE LINK FOR DIFFERENT PLATFORMS**.
+The program is written in java and requires an appropriate JRE/JDK (at least version 1.7). In most cases this should available on your system already, if not please follow [these instructions for windows and mac](https://www.java.com/en/download/help/download_options.xml) or [these instructions for ubuntu](http://tipsonubuntu.com/2016/07/31/install-oracle-java-8-9-ubuntu-16-04-linux-mint-18/).
 
 ### Image Viewer ###
 Necessary to check the output of the registration. Recommended are [Fiji/ImageJ](http://fiji.sc/) or [ICY](http://icy.bioimageanalysis.org/)
