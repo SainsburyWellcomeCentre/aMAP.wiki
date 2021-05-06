@@ -1,3 +1,6 @@
+# This project is now unsupported, please see [the python port](https://github.com/brainglobe/brainreg) for the current version.
+---
+
 # A Manual for aMAP #
 Welcome to the aMAP companion guide. This guide contains all the information needed to perform automated mouse atlas propagation on full-brain 3D datasets. If you have any questions regarding this manual or run into any issues trying to use aMAP, please contact me at Christian.Niedworok.12[at]ucl.ac.uk
 
